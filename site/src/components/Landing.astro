@@ -24,7 +24,7 @@ const { locale } = Astro.props;
 const t = messages[locale];
 const other = messages[t.other.locale];
 const year = new Date().getFullYear();
-const downloads = await latestDownloads();
+const downloads = latestDownloads();
 const [features, experience, ai, connections] = t.nav.sections.map((section) => section.id);
 const kinds = t.connections.kinds;
 const databases = [

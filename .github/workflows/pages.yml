@@ -1,12 +1,20 @@
 # O site de databando.com: o Astro em `site/`, publicado pelo GitHub Pages.
 # Roda quando o site muda e quando sai um release, porque o botão de baixar
 # aponta para a versão mais recente.
+#
+# **O Pages identifica cada publicação pelo commit** (`pages_build_version`
+# do `deploy-pages` é o SHA), e publicar de novo um commit que ele já serviu
+# diz "Reported success!" sem mudar a página. Por isso a CI do bando commita
+# `site/src/latest-release.json` a cada release e põe a tag nesse commit: o
+# `release: published` constrói um commit novo, depois de os instaladores
+# estarem no ar. O push desse arquivo sozinho não dispara nada, senão o site
+# apontaria para um release que ainda está subindo, ou que falhou.
 name: Site
 
 on:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "!site/src/latest-release.json", ".github/workflows/pages.yml"]
   release:
     types: [published]
   workflow_dispatch:
@@ -35,12 +43,11 @@ jobs:
           cache: npm
           cache-dependency-path: site/package-lock.json
       - run: npm ci
-      # O token do GitHub, só para a API não limitar a consulta do último
-      # release (`src/release.ts`), e o do Cloudflare Web Analytics
-      # (`src/layouts/Base.astro`): sem a variável, o site sai sem analytics.
+      # O token do Cloudflare Web Analytics (`src/layouts/Base.astro`): sem a
+      # variável, o site sai sem analytics. O build não consulta a rede: o
+      # último release vem de `src/latest-release.json`.
       - run: npm run build
         env:
-          GITHUB_TOKEN: ${{ github.token }}
           CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}
       - uses: actions/upload-pages-artifact@v5
         with:

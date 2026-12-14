@@ -1,0 +1,9 @@
+{
+  "version": "0.2.6",
+  "tag": "v0.2.6",
+  "downloads": {
+    "macos": "https://github.com/databando/bando/releases/download/v0.2.6/bando_0.2.6_aarch64.dmg",
+    "windows": "https://github.com/databando/bando/releases/download/v0.2.6/bando_0.2.6_x64-setup.exe",
+    "linux": "https://github.com/databando/bando/releases/download/v0.2.6/bando_0.2.6_amd64.AppImage"
+  }
+}
